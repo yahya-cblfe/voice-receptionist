@@ -1,0 +1,405 @@
+{
+  "$schema": "../config/business.schema.json",
+  "id": "demo-dental",
+  "status": {
+    "stage": "draft",
+    "to_confirm": [
+      "Negocio FICTICIO de demostración (nombre, dirección y teléfonos inventados). No ponerlo en marcha."
+    ]
+  },
+  "business": {
+    "name": "Clínica Dental Demo Empordà",
+    "type": "dental_clinic",
+    "description": "Clínica dental ficticia: revisiones, higiene, empastes, ortodoncia invisible y urgencias en horario de consulta.",
+    "address": {
+      "street": "Avinguda de la Demo, 22",
+      "postal_code": "17600",
+      "city": "Figueres",
+      "province": "Girona",
+      "country": "España"
+    },
+    "phone": "+34600000201",
+    "payment_methods": [
+      "tarjeta",
+      "efectivo",
+      "financiación"
+    ],
+    "timezone": "Europe/Madrid",
+    "currency": "EUR"
+  },
+  "owner": {
+    "name": "la recepción",
+    "notify_to": "+34600000202",
+    "notify_channel": "whatsapp",
+    "language": "es"
+  },
+  "languages": {
+    "default": "es",
+    "supported": [
+      "es",
+      "ca",
+      "en",
+      "fr"
+    ]
+  },
+  "hours": {
+    "regular": {
+      "mon": [
+        [
+          "09:00",
+          "14:00"
+        ],
+        [
+          "16:00",
+          "20:00"
+        ]
+      ],
+      "tue": [
+        [
+          "09:00",
+          "14:00"
+        ],
+        [
+          "16:00",
+          "20:00"
+        ]
+      ],
+      "wed": [
+        [
+          "09:00",
+          "14:00"
+        ],
+        [
+          "16:00",
+          "20:00"
+        ]
+      ],
+      "thu": [
+        [
+          "09:00",
+          "14:00"
+        ],
+        [
+          "16:00",
+          "20:00"
+        ]
+      ],
+      "fri": [
+        [
+          "09:00",
+          "15:00"
+        ]
+      ],
+      "sat": [],
+      "sun": []
+    }
+  },
+  "staff": [
+    {
+      "id": "dra-serra",
+      "name": "Dra. Serra",
+      "kind": "person",
+      "bookable_by_name": true,
+      "service_ids": [
+        "revision",
+        "empaste",
+        "primera-visita",
+        "ortodoncia-consulta"
+      ]
+    },
+    {
+      "id": "dr-vidal",
+      "name": "Dr. Vidal",
+      "kind": "person",
+      "bookable_by_name": true,
+      "service_ids": [
+        "revision",
+        "empaste",
+        "primera-visita"
+      ]
+    },
+    {
+      "id": "laia",
+      "name": "Laia (higienista)",
+      "kind": "person",
+      "bookable_by_name": true,
+      "service_ids": [
+        "limpieza",
+        "revision"
+      ]
+    }
+  ],
+  "services": [
+    {
+      "id": "primera-visita",
+      "name": "Primera visita",
+      "translations": {
+        "ca": "Primera visita",
+        "en": "First visit",
+        "fr": "Première visite"
+      },
+      "aliases": [
+        "primera visita",
+        "primera vez",
+        "paciente nuevo",
+        "first visit",
+        "new patient",
+        "premiere visite"
+      ],
+      "duration_min": 30,
+      "price": 0,
+      "notes": "Gratuita, con revisión y presupuesto."
+    },
+    {
+      "id": "revision",
+      "name": "Revisión",
+      "translations": {
+        "ca": "Revisió",
+        "en": "Check-up",
+        "fr": "Contrôle"
+      },
+      "aliases": [
+        "revision",
+        "revisión",
+        "revisio",
+        "revisió",
+        "check-up",
+        "checkup",
+        "control",
+        "controle"
+      ],
+      "duration_min": 20,
+      "price": 35
+    },
+    {
+      "id": "limpieza",
+      "name": "Limpieza dental",
+      "translations": {
+        "ca": "Neteja dental",
+        "en": "Dental cleaning",
+        "fr": "Détartrage"
+      },
+      "aliases": [
+        "limpieza",
+        "higiene",
+        "neteja",
+        "cleaning",
+        "detartrage",
+        "détartrage"
+      ],
+      "duration_min": 45,
+      "price": 60
+    },
+    {
+      "id": "empaste",
+      "name": "Empaste",
+      "translations": {
+        "ca": "Empastament",
+        "en": "Filling",
+        "fr": "Plombage"
+      },
+      "aliases": [
+        "empaste",
+        "caries",
+        "empastament",
+        "filling",
+        "plombage",
+        "carie"
+      ],
+      "duration_min": 40,
+      "price": 60,
+      "price_from": true
+    },
+    {
+      "id": "ortodoncia-consulta",
+      "name": "Consulta de ortodoncia invisible",
+      "translations": {
+        "ca": "Consulta d'ortodòncia invisible",
+        "en": "Clear aligner consultation",
+        "fr": "Consultation orthodontie invisible"
+      },
+      "aliases": [
+        "ortodoncia",
+        "ortodoncia invisible",
+        "invisalign",
+        "brackets",
+        "ortodoncia",
+        "ortodòncia",
+        "aligners",
+        "orthodontie"
+      ],
+      "duration_min": 30,
+      "price": 0,
+      "notes": "Gratuita."
+    },
+    {
+      "id": "urgencia",
+      "name": "Urgencia",
+      "aliases": [
+        "urgencia",
+        "urgència",
+        "emergency",
+        "urgence"
+      ],
+      "duration_min": 30,
+      "price": 50,
+      "bookable": false,
+      "notes": "No se reserva por teléfono con la IA: se pasa a la recepción o se deja recado urgente."
+    }
+  ],
+  "booking_rules": {
+    "mode": "appointments",
+    "slot_step_min": 10,
+    "min_notice_min": 120,
+    "max_days_ahead": 90,
+    "buffer_min": 5,
+    "cancel_min_notice_hours": 24,
+    "max_slots_offered": 3,
+    "max_active_bookings_per_phone": 3,
+    "require_customer_name": true,
+    "walk_ins": "Solo urgencias, y mejor llamando antes.",
+    "extra_rules": [
+      "Nunca des consejos médicos ni diagnósticos. Si hay dolor fuerte, inflamación, sangrado o un golpe, trátalo como urgencia: pasa con recepción o deja un recado urgente (urgent: true).",
+      "Si es para un menor, apunta la edad en notes."
+    ],
+    "send_reminders": true
+  },
+  "human_handoff": {
+    "mode": "transfer",
+    "transfer_number": "+34600000203",
+    "transfer_hours": {
+      "mon": [
+        [
+          "09:00",
+          "14:00"
+        ],
+        [
+          "16:00",
+          "20:00"
+        ]
+      ],
+      "tue": [
+        [
+          "09:00",
+          "14:00"
+        ],
+        [
+          "16:00",
+          "20:00"
+        ]
+      ],
+      "wed": [
+        [
+          "09:00",
+          "14:00"
+        ],
+        [
+          "16:00",
+          "20:00"
+        ]
+      ],
+      "thu": [
+        [
+          "09:00",
+          "14:00"
+        ],
+        [
+          "16:00",
+          "20:00"
+        ]
+      ],
+      "fri": [
+        [
+          "09:00",
+          "15:00"
+        ]
+      ],
+      "sat": [],
+      "sun": []
+    },
+    "transfer_when": [
+      "Urgencias: dolor fuerte, inflamación, sangrado, golpe",
+      "Presupuestos y financiación",
+      "Mutuas y seguros",
+      "La persona pide hablar con una persona"
+    ],
+    "never_promise": [
+      "Diagnósticos o tratamientos",
+      "Precios de tratamientos que no están en la lista",
+      "Que una mutua cubre algo"
+    ]
+  },
+  "faqs": [
+    {
+      "q": "¿Trabajáis con mutuas?",
+      "a": "Con algunas. Te paso con recepción o te dejo un recado para que te lo confirmen.",
+      "confirmed": true
+    },
+    {
+      "q": "¿La primera visita es gratis?",
+      "a": "Sí, la primera visita es gratuita e incluye revisión y presupuesto.",
+      "confirmed": true
+    },
+    {
+      "q": "¿Se puede financiar?",
+      "a": "Sí, hay financiación para tratamientos largos; los detalles te los da recepción.",
+      "confirmed": true
+    }
+  ],
+  "scripts": {
+    "greeting": {
+      "es": "Hola, has llamado a Clínica Dental Demo Empordà.",
+      "ca": "Hola, has trucat a la Clínica Dental Demo Empordà.",
+      "en": "Hello, you've reached Clínica Dental Demo Empordà.",
+      "fr": "Bonjour, vous êtes bien à la Clínica Dental Demo Empordà."
+    },
+    "ai_disclosure": {
+      "es": "Soy un asistente de inteligencia artificial. Si prefieres hablar con una persona, dímelo.",
+      "ca": "Soc un assistent d'intel·ligència artificial. Si prefereixes parlar amb una persona, digues-m'ho.",
+      "en": "I'm an AI assistant. If you'd rather talk to a person, just say so.",
+      "fr": "Je suis un assistant d'intelligence artificielle. Si vous préférez parler à une personne, dites-le-moi."
+    },
+    "privacy_short": {
+      "es": "La llamada se graba para gestionar tu cita. ¿En qué te ayudo?",
+      "ca": "La trucada es grava per gestionar la teva cita. En què et puc ajudar?",
+      "en": "This call is recorded to manage your appointment. How can I help?",
+      "fr": "L'appel est enregistré pour gérer votre rendez-vous. Comment puis-je vous aider ?"
+    },
+    "closing": {
+      "es": "Gracias por llamar. ¡Hasta pronto!",
+      "ca": "Gràcies per trucar. Fins aviat!",
+      "en": "Thanks for calling. Bye!",
+      "fr": "Merci de votre appel. Au revoir !"
+    },
+    "confirmation_message": {
+      "es": "Hola {name}, cita confirmada en {business}: {services}, el {date} a las {time}. Ref: {booking_id}. Si no puedes venir, avísanos con 24 h.",
+      "ca": "Hola {name}, cita confirmada a {business}: {services}, el {date} a les {time}. Ref: {booking_id}. Si no pots venir, avisa'ns amb 24 h.",
+      "en": "Hi {name}, appointment confirmed at {business}: {services}, {date} at {time}. Ref: {booking_id}.",
+      "fr": "Bonjour {name}, rendez-vous confirmé chez {business} : {services}, le {date} à {time}. Réf : {booking_id}."
+    }
+  },
+  "privacy": {
+    "recording": true,
+    "retention_days": 15,
+    "privacy_url": "https://example.com/privacidad",
+    "controller": "Empresa ficticia de demostración"
+  },
+  "voice": {
+    "platform": "elevenlabs",
+    "clone_of_owner": false,
+    "owner_consent_signed": false,
+    "style_notes": "Voz estándar (stock) de ElevenLabs, natural, en castellano y catalán; nunca un clon. Cálida, breve, profesional.",
+    "tts_model": "eleven_v3_conversational"
+  },
+  "telephony": {
+    "forwarding": "busy_no_answer",
+    "no_answer_seconds": 15,
+    "provider": "twilio",
+    "confirmation_channel": "sms"
+  },
+  "limits": {
+    "max_calls_per_caller_per_day": 5,
+    "max_tool_calls_per_call": 20,
+    "monthly_minutes_budget": 900
+  }
+}

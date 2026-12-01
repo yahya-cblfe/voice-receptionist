@@ -1,0 +1,208 @@
+{
+  "_comment": "Neutral tool definitions (JSON Schema). Single source of truth: scripts/export-agent.ts converts these into the Vapi / Retell / ElevenLabs / OpenAI formats. Descriptions are read by the AI, so they are instructions too.",
+  "tools": [
+    {
+      "name": "check_availability",
+      "description": "Find free appointment times (or free tables, for restaurants). Call this before offering any time; never invent times. Pass what the caller said about the day (e.g. 'mañana', 'el viernes', '2026-11-20') and the server works out the date. Returns up to 3 slots; offer them, then book the one the caller picks using its exact 'start'.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "services": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Service or combo ids from the price list (preferred), or the caller's words, e.g. ['corte-barba'] or ['pelo y barba']."
+          },
+          "date": {
+            "type": "string",
+            "description": "Day wanted: 'YYYY-MM-DD' or the caller's words ('hoy', 'mañana', 'el viernes', 'el 20'). Omit for the first available day."
+          },
+          "preferred_time": {
+            "type": "string",
+            "description": "Optional time wanted, 'HH:MM' 24h (e.g. '17:30')."
+          },
+          "part_of_day": {
+            "type": "string",
+            "enum": [
+              "morning",
+              "afternoon",
+              "evening",
+              "any"
+            ],
+            "description": "Optional, if the caller said e.g. 'por la tarde'."
+          },
+          "staff_id": {
+            "type": "string",
+            "description": "Optional, only if the caller asks for a specific person."
+          },
+          "language": {
+            "type": "string",
+            "description": "Language of the call: es, ca, fr, en..."
+          },
+          "party_size": {
+            "type": "integer",
+            "description": "Restaurants only: number of people for the table. Ask before checking availability."
+          }
+        },
+        "required": [
+          "services"
+        ]
+      }
+    },
+    {
+      "name": "book_appointment",
+      "description": "Book a slot that check_availability just returned. Only call after the caller has clearly said yes to a specific time and you have their name. Returns a booking_id.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "services": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Same service ids used in check_availability."
+          },
+          "start": {
+            "type": "string",
+            "description": "Exact 'start' value from check_availability, format 'YYYY-MM-DDTHH:MM' (local time)."
+          },
+          "customer_name": {
+            "type": "string",
+            "description": "Name of the person the appointment is for."
+          },
+          "customer_phone": {
+            "type": "string",
+            "description": "Only if the caller gives a different number or the caller ID is hidden."
+          },
+          "staff_id": {
+            "type": "string",
+            "description": "Optional, if they asked for a specific person."
+          },
+          "notes": {
+            "type": "string",
+            "description": "Optional short note for the owner (e.g. 'primera vez', 'niño de 6 años')."
+          },
+          "language": {
+            "type": "string",
+            "description": "Language of the call: es, ca, fr, en..."
+          },
+          "party_size": {
+            "type": "integer",
+            "description": "Restaurants only: number of people for the table. Ask before checking availability."
+          }
+        },
+        "required": [
+          "services",
+          "start",
+          "customer_name"
+        ]
+      }
+    },
+    {
+      "name": "cancel_or_move_appointment",
+      "description": "Find, cancel or move an existing booking. The caller's number is used to find it automatically. For 'move': first call check_availability for the new day, then call this with action 'move' and new_start.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "find",
+              "cancel",
+              "move"
+            ]
+          },
+          "booking_id": {
+            "type": "string",
+            "description": "Booking reference if known (e.g. 'B-7K3Q'), or when the tool asked which booking."
+          },
+          "customer_phone": {
+            "type": "string",
+            "description": "Only if the caller ID is hidden or the booking was made with another number."
+          },
+          "new_start": {
+            "type": "string",
+            "description": "For 'move': exact 'start' from check_availability."
+          },
+          "language": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "action"
+        ]
+      }
+    },
+    {
+      "name": "take_message",
+      "description": "Leave a message for the owner (sent to them right away). Use for anything you cannot solve: questions you don't know the answer to, complaints, suppliers, special requests, or when the caller wants a person.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "caller_name": {
+            "type": "string"
+          },
+          "callback_number": {
+            "type": "string",
+            "description": "Only if different from the caller ID or the ID is hidden. Use \"none\" if the caller does not want to give one."
+          },
+          "message": {
+            "type": "string",
+            "description": "The message in one or two sentences, in the owner's language if possible."
+          },
+          "urgent": {
+            "type": "boolean",
+            "description": "true only if the caller says it is urgent."
+          }
+        },
+        "required": [
+          "message"
+        ]
+      }
+    },
+    {
+      "name": "transfer_to_human",
+      "description": "Ask to put the caller through to a person. The result says whether a live transfer is possible now; if not, take a message instead.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "reason": {
+            "type": "string",
+            "description": "Short reason, e.g. 'queja', 'wants to speak to the owner'."
+          }
+        },
+        "required": [
+          "reason"
+        ]
+      }
+    },
+    {
+      "name": "send_confirmation",
+      "description": "Send the WhatsApp/SMS confirmation (or cancellation notice) for a booking. Call right after book_appointment or cancel_or_move_appointment succeeds.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "booking_id": {
+            "type": "string"
+          },
+          "channel": {
+            "type": "string",
+            "enum": [
+              "whatsapp",
+              "sms"
+            ],
+            "description": "Optional; default comes from the business config."
+          },
+          "phone": {
+            "type": "string",
+            "description": "Only if the caller ID is hidden or they want it on another mobile."
+          }
+        },
+        "required": [
+          "booking_id"
+        ]
+      }
+    }
+  ]
+}

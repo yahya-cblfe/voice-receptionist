@@ -1,0 +1,312 @@
+{
+  "$schema": "../config/business.schema.json",
+  "id": "demo-salon",
+  "status": {
+    "stage": "draft",
+    "to_confirm": [
+      "This is a fake demo business used by the tests and the simulator. Do not put it live."
+    ]
+  },
+  "business": {
+    "name": "Salón Demo",
+    "type": "hair_salon",
+    "description": "Salón de ejemplo para probar el asistente.",
+    "address": {
+      "street": "Calle Falsa, 123",
+      "postal_code": "08001",
+      "city": "Barcelona",
+      "province": "Barcelona",
+      "country": "España"
+    },
+    "phone": "+34600000001",
+    "payment_methods": [
+      "efectivo",
+      "tarjeta",
+      "Bizum"
+    ],
+    "timezone": "Europe/Madrid",
+    "currency": "EUR"
+  },
+  "owner": {
+    "name": "Alex",
+    "notify_to": "+34600000002",
+    "notify_channel": "whatsapp",
+    "language": "es"
+  },
+  "languages": {
+    "default": "es",
+    "supported": [
+      "es",
+      "ca",
+      "fr",
+      "en"
+    ]
+  },
+  "hours": {
+    "regular": {
+      "mon": [],
+      "tue": [
+        [
+          "10:00",
+          "14:00"
+        ],
+        [
+          "16:00",
+          "20:00"
+        ]
+      ],
+      "wed": [
+        [
+          "10:00",
+          "14:00"
+        ],
+        [
+          "16:00",
+          "20:00"
+        ]
+      ],
+      "thu": [
+        [
+          "10:00",
+          "14:00"
+        ],
+        [
+          "16:00",
+          "20:00"
+        ]
+      ],
+      "fri": [
+        [
+          "10:00",
+          "20:00"
+        ]
+      ],
+      "sat": [
+        [
+          "09:00",
+          "21:00"
+        ]
+      ],
+      "sun": []
+    },
+    "exceptions": [
+      {
+        "date": "2026-12-25",
+        "intervals": [],
+        "note": "Navidad"
+      }
+    ]
+  },
+  "staff": [
+    {
+      "id": "alex",
+      "name": "Alex",
+      "bookable_by_name": true
+    },
+    {
+      "id": "sam",
+      "name": "Sam",
+      "service_ids": [
+        "corte",
+        "barba"
+      ],
+      "bookable_by_name": true
+    }
+  ],
+  "services": [
+    {
+      "id": "corte",
+      "name": "Corte",
+      "translations": {
+        "ca": "Tall",
+        "fr": "Coupe",
+        "en": "Haircut"
+      },
+      "aliases": [
+        "corte",
+        "cortar el pelo",
+        "tall",
+        "haircut",
+        "tallar",
+        "tallar-me els cabells",
+        "coupe",
+        "couper",
+        "coupe de cheveux"
+      ],
+      "duration_min": 30,
+      "price": 15
+    },
+    {
+      "id": "barba",
+      "name": "Barba",
+      "translations": {
+        "ca": "Barba",
+        "fr": "Barbe",
+        "en": "Beard trim"
+      },
+      "aliases": [
+        "barba",
+        "beard",
+        "barbe"
+      ],
+      "duration_min": 20,
+      "price": 10
+    },
+    {
+      "id": "afeitado",
+      "name": "Afeitado",
+      "translations": {
+        "ca": "Afaitat",
+        "fr": "Rasage",
+        "en": "Shave"
+      },
+      "aliases": [
+        "afeitado",
+        "shave",
+        "afaitat",
+        "afaitar",
+        "rasage"
+      ],
+      "duration_min": 25,
+      "price": 14
+    },
+    {
+      "id": "diseno",
+      "name": "Diseño",
+      "aliases": [
+        "diseño",
+        "dibujo",
+        "disseny",
+        "motif"
+      ],
+      "duration_min": 10,
+      "price": 5,
+      "addon_only": true,
+      "translations": {
+        "ca": "Disseny",
+        "fr": "Motif",
+        "en": "Hair design"
+      }
+    }
+  ],
+  "combos": [
+    {
+      "id": "corte-barba",
+      "name": "Corte + barba",
+      "translations": {
+        "ca": "Tall + barba",
+        "fr": "Coupe + barbe",
+        "en": "Haircut + beard"
+      },
+      "aliases": [
+        "corte y barba",
+        "pelo y barba",
+        "haircut and beard",
+        "tall i barba",
+        "cabells i barba",
+        "coupe et barbe",
+        "coupe barbe"
+      ],
+      "service_ids": [
+        "corte",
+        "barba"
+      ],
+      "discount": 3
+    }
+  ],
+  "booking_rules": {
+    "slot_step_min": 15,
+    "min_notice_min": 60,
+    "max_days_ahead": 30,
+    "buffer_min": 0,
+    "cancel_min_notice_hours": 2,
+    "max_slots_offered": 3,
+    "max_active_bookings_per_phone": 2,
+    "require_customer_name": true,
+    "walk_ins": "Se puede venir sin cita si hay hueco.",
+    "send_reminders": true
+  },
+  "human_handoff": {
+    "mode": "transfer",
+    "transfer_number": "+34600000003",
+    "transfer_when": [
+      "La persona pide hablar con una persona",
+      "Quejas"
+    ],
+    "never_promise": [
+      "Descuentos que no están en la lista"
+    ]
+  },
+  "faqs": [
+    {
+      "q": "¿Cómo se puede pagar?",
+      "a": "Efectivo, tarjeta o Bizum.",
+      "confirmed": true
+    }
+  ],
+  "scripts": {
+    "greeting": {
+      "es": "Hola, has llamado a Salón Demo.",
+      "en": "Hi, you've reached Salón Demo.",
+      "ca": "Hola, has trucat a Salón Demo.",
+      "fr": "Bonjour, vous êtes bien chez Salón Demo."
+    },
+    "ai_disclosure": {
+      "es": "Soy un asistente de inteligencia artificial. Si prefieres hablar con una persona, dímelo.",
+      "en": "I'm an AI assistant. If you'd rather talk to a person, just say so.",
+      "ca": "Soc un assistent d'intel·ligència artificial. Si prefereixes parlar amb una persona, digues-m'ho.",
+      "fr": "Je suis un assistant d'intelligence artificielle. Si vous préférez parler à une personne, dites-le-moi."
+    },
+    "privacy_short": {
+      "es": "La llamada se graba para gestionar tu cita. ¿En qué te ayudo?",
+      "en": "This call is recorded to manage your booking. How can I help?",
+      "ca": "La trucada es grava per gestionar la teva cita. En què et puc ajudar?",
+      "fr": "L'appel est enregistré pour gérer votre rendez-vous. Comment puis-je vous aider ?"
+    },
+    "closing": {
+      "es": "¡Gracias por llamar! Hasta pronto.",
+      "en": "Thanks for calling! Bye.",
+      "ca": "Gràcies per trucar! Fins aviat.",
+      "fr": "Merci de votre appel ! Au revoir."
+    },
+    "confirmation_message": {
+      "es": "Hola {name}, cita confirmada en {business}: {services}, el {date} a las {time} ({price}). Ref: {booking_id}",
+      "en": "Hi {name}, booking confirmed at {business}: {services}, {date} at {time} ({price}). Ref: {booking_id}",
+      "ca": "Hola {name}, cita confirmada a {business}: {services}, el {date} a les {time} ({price}). Ref: {booking_id}",
+      "fr": "Bonjour {name}, rendez-vous confirmé chez {business} : {services}, le {date} à {time} ({price}). Réf : {booking_id}"
+    },
+    "cancellation_message": {
+      "es": "Hola {name}, tu cita del {date} a las {time} en {business} está anulada.",
+      "ca": "Hola {name}, la teva cita del {date} a les {time} a {business} s'ha anul·lat.",
+      "fr": "Bonjour {name}, votre rendez-vous du {date} à {time} chez {business} est annulé.",
+      "en": "Hi {name}, your {business} appointment on {date} at {time} has been cancelled."
+    },
+    "reminder_message": {
+      "es": "Hola {name}, te recordamos tu cita de mañana en {business}: {services}, el {date} a las {time}. Si no puedes venir, avísanos. Ref: {booking_id}",
+      "ca": "Hola {name}, et recordem la teva cita de demà a {business}: {services}, el {date} a les {time}. Si no pots venir, avisa'ns. Ref: {booking_id}",
+      "fr": "Bonjour {name}, nous vous rappelons votre rendez-vous de demain chez {business} : {services}, le {date} à {time}. En cas d'empêchement, merci de nous prévenir. Réf : {booking_id}",
+      "en": "Hi {name}, just a reminder of your appointment tomorrow at {business}: {services}, {date} at {time}. If you can't make it, please let us know. Ref: {booking_id}"
+    }
+  },
+  "privacy": {
+    "recording": true,
+    "retention_days": 30,
+    "privacy_url": "https://example.com/privacidad",
+    "controller": "Demo S.L., B00000000"
+  },
+  "voice": {
+    "platform": "vapi",
+    "clone_of_owner": false,
+    "owner_consent_signed": false
+  },
+  "telephony": {
+    "forwarding": "busy_no_answer",
+    "provider": "twilio",
+    "confirmation_channel": "whatsapp"
+  },
+  "limits": {
+    "max_calls_per_caller_per_day": 5,
+    "max_tool_calls_per_call": 20,
+    "monthly_minutes_budget": 600
+  }
+}

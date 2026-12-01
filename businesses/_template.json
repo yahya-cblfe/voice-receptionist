@@ -1,0 +1,179 @@
+{
+  "$schema": "../config/business.schema.json",
+  "id": "change-me",
+  "status": {
+    "stage": "draft",
+    "to_confirm": [
+      "Everything in this file: it is a blank template"
+    ]
+  },
+  "business": {
+    "name": "Business name",
+    "type": "hair_salon",
+    "description": "One or two sentences about the place.",
+    "address": {
+      "street": "Street, number",
+      "postal_code": "00000",
+      "city": "City",
+      "province": "Province",
+      "country": "España"
+    },
+    "phone": "+34600000000",
+    "payment_methods": [
+      "efectivo",
+      "tarjeta"
+    ],
+    "timezone": "Europe/Madrid",
+    "currency": "EUR"
+  },
+  "owner": {
+    "name": "Owner first name",
+    "notify_to": "+34600000000",
+    "notify_channel": "whatsapp",
+    "language": "es"
+  },
+  "languages": {
+    "default": "es",
+    "supported": [
+      "es",
+      "ca",
+      "fr",
+      "en"
+    ]
+  },
+  "hours": {
+    "regular": {
+      "mon": [
+        [
+          "09:00",
+          "20:00"
+        ]
+      ],
+      "tue": [
+        [
+          "09:00",
+          "20:00"
+        ]
+      ],
+      "wed": [
+        [
+          "09:00",
+          "20:00"
+        ]
+      ],
+      "thu": [
+        [
+          "09:00",
+          "20:00"
+        ]
+      ],
+      "fri": [
+        [
+          "09:00",
+          "20:00"
+        ]
+      ],
+      "sat": [
+        [
+          "09:00",
+          "14:00"
+        ]
+      ],
+      "sun": []
+    },
+    "exceptions": []
+  },
+  "staff": [
+    {
+      "id": "owner",
+      "name": "Owner first name"
+    }
+  ],
+  "services": [
+    {
+      "id": "service-1",
+      "name": "Service name",
+      "aliases": [
+        "words callers use"
+      ],
+      "duration_min": 30,
+      "price": 15
+    }
+  ],
+  "combos": [],
+  "booking_rules": {
+    "slot_step_min": 15,
+    "min_notice_min": 60,
+    "max_days_ahead": 30,
+    "buffer_min": 0,
+    "cancel_min_notice_hours": 2,
+    "max_slots_offered": 3,
+    "max_active_bookings_per_phone": 2,
+    "require_customer_name": true,
+    "send_reminders": false
+  },
+  "human_handoff": {
+    "mode": "message_only",
+    "transfer_when": [
+      "The caller asks for a person",
+      "Complaints",
+      "Anything that is not a booking"
+    ],
+    "never_promise": [
+      "Discounts or prices not in the list"
+    ]
+  },
+  "faqs": [],
+  "scripts": {
+    "greeting": {
+      "es": "Hola, has llamado a NOMBRE."
+    },
+    "ai_disclosure": {
+      "es": "Te atiende el asistente virtual: soy una inteligencia artificial. Si prefieres hablar con una persona, dímelo y le dejo el recado."
+    },
+    "privacy_short": {
+      "es": "La llamada se graba solo para gestionar tu cita; tienes la información de privacidad en nuestra web. ¿En qué te ayudo?"
+    },
+    "closing": {
+      "es": "¡Gracias por llamar! Hasta pronto."
+    },
+    "confirmation_message": {
+      "es": "Hola {name}, tu cita en {business} está confirmada: {services}, el {date} a las {time} ({price}). Dirección: {address}. Ref: {booking_id}"
+    },
+    "cancellation_message": {
+      "es": "Hola {name}, tu cita en {business} del {date} a las {time} ha sido anulada."
+    },
+    "reminder_message": {
+      "es": "Hola {name}, te recordamos tu cita de mañana en {business}: {services}, el {date} a las {time}. Dirección: {address}. Si no puedes venir, avísanos. Ref: {booking_id}"
+    }
+  },
+  "privacy": {
+    "recording": true,
+    "retention_days": 30,
+    "privacy_url": "TODO: https://<website>/privacidad",
+    "controller": "TODO: legal name + NIF"
+  },
+  "voice": {
+    "platform": "elevenlabs",
+    "clone_of_owner": false,
+    "owner_consent_signed": false,
+    "voice_id": "",
+    "style_notes": "Warm, brief, informal (tú)."
+  },
+  "telephony": {
+    "forwarding": "busy_no_answer",
+    "no_answer_seconds": 20,
+    "provider": "twilio",
+    "ai_number": "",
+    "confirmation_channel": "whatsapp"
+  },
+  "limits": {
+    "max_call_seconds": 300,
+    "silence_timeout_seconds": 20,
+    "max_concurrent_calls": 2,
+    "max_calls_per_caller_per_day": 5,
+    "max_tool_calls_per_call": 20,
+    "monthly_minutes_budget": 1500,
+    "blocklist": []
+  }
+}

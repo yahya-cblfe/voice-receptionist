@@ -1,0 +1,27 @@
+# systemd service: keeps the receptionist server running on a Linux server (VPS)
+# and restarts it if it crashes or the machine reboots.
+# Install (see deploy/README.md): copy to /etc/systemd/system/receptionist.service
+[Unit]
+Description=AI phone receptionist (webhook server)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# A dedicated user with no login shell (created in deploy/README.md step 2)
+User=receptionist
+WorkingDirectory=/opt/ai-receptionist
+# Full path to node: run `which node` as that user to find it
+ExecStart=/usr/local/bin/node src/server.ts
+Restart=on-failure
+RestartSec=5
+Environment=NODE_ENV=production
+# Basic hardening: the server only needs to write in data/
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/ai-receptionist/data
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,24 @@
+{
+  "name": "ai-receptionist",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Reusable AI phone receptionist template for small businesses (one config file per business).",
+  "type": "module",
+  "engines": {
+    "node": ">=23.6"
+  },
+  "scripts": {
+    "start": "node src/server.ts",
+    "sim": "node scripts/simulate.ts",
+    "check": "node scripts/check-config.ts",
+    "export": "node scripts/export-agent.ts",
+    "test": "node --test --test-concurrency=1 test/",
+    "purge": "node scripts/purge.ts",
+    "digest": "node scripts/daily-digest.ts",
+    "reminders": "node scripts/reminders.ts",
+    "push:elevenlabs": "node scripts/push-elevenlabs.ts",
+    "dashboard-link": "node scripts/dashboard-link.ts",
+    "verify": "node scripts/check-config.ts && node --test --test-concurrency=1 test/",
+    "monthly-report": "node scripts/monthly-report.ts"
+  }
+}

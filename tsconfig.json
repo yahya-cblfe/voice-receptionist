@@ -1,0 +1,15 @@
+{
+  "//": "Only for editor hints. Node 26 runs the .ts files directly (type stripping), no build step.",
+  "compilerOptions": {
+    "target": "es2024",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "noEmit": true,
+    "strict": true,
+    "types": ["node"]
+  },
+  "include": ["src", "scripts", "test"]
+}

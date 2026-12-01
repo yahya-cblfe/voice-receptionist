@@ -1,0 +1,337 @@
+{
+  "$schema": "../config/business.schema.json",
+  "id": "demo-restaurant",
+  "status": {
+    "stage": "draft",
+    "to_confirm": [
+      "Negocio FICTICIO de demostración (nombre, dirección y teléfonos inventados). No ponerlo en marcha."
+    ]
+  },
+  "business": {
+    "name": "Restaurant La Tramuntana Demo",
+    "type": "restaurant",
+    "description": "Restaurante ficticio de cocina ampurdanesa de temporada: arroces, cocina de mar y montaña y vinos DO Empordà.",
+    "address": {
+      "street": "Carrer de l'Exemple, 1",
+      "postal_code": "17600",
+      "city": "Figueres",
+      "province": "Girona",
+      "country": "España",
+      "directions": "Dirección inventada para la demo."
+    },
+    "phone": "+34600000101",
+    "payment_methods": [
+      "tarjeta",
+      "efectivo",
+      "Bizum"
+    ],
+    "timezone": "Europe/Madrid",
+    "currency": "EUR"
+  },
+  "owner": {
+    "name": "Marta",
+    "notify_to": "+34600000102",
+    "notify_channel": "whatsapp",
+    "language": "es"
+  },
+  "languages": {
+    "default": "es",
+    "supported": [
+      "es",
+      "ca",
+      "fr",
+      "en"
+    ]
+  },
+  "hours": {
+    "regular": {
+      "mon": [],
+      "tue": [
+        [
+          "13:00",
+          "16:30"
+        ]
+      ],
+      "wed": [
+        [
+          "13:00",
+          "16:30"
+        ]
+      ],
+      "thu": [
+        [
+          "13:00",
+          "16:30"
+        ],
+        [
+          "20:00",
+          "23:45"
+        ]
+      ],
+      "fri": [
+        [
+          "13:00",
+          "16:30"
+        ],
+        [
+          "20:00",
+          "23:45"
+        ]
+      ],
+      "sat": [
+        [
+          "13:00",
+          "16:30"
+        ],
+        [
+          "20:00",
+          "23:45"
+        ]
+      ],
+      "sun": [
+        [
+          "13:00",
+          "16:30"
+        ]
+      ]
+    },
+    "exceptions": [
+      {
+        "date": "2026-12-25",
+        "intervals": [],
+        "note": "Navidad"
+      },
+      {
+        "date": "2026-12-31",
+        "intervals": [
+          [
+            "20:30",
+            "23:59"
+          ]
+        ],
+        "note": "Cena de Nochevieja (menú cerrado)"
+      }
+    ]
+  },
+  "staff": [
+    {
+      "id": "t1",
+      "name": "Mesa 1 (2)",
+      "kind": "table",
+      "seats": 2
+    },
+    {
+      "id": "t2",
+      "name": "Mesa 2 (2)",
+      "kind": "table",
+      "seats": 2
+    },
+    {
+      "id": "t3",
+      "name": "Mesa 3 (2)",
+      "kind": "table",
+      "seats": 2
+    },
+    {
+      "id": "t4",
+      "name": "Mesa 4 (4)",
+      "kind": "table",
+      "seats": 4
+    },
+    {
+      "id": "t5",
+      "name": "Mesa 5 (4)",
+      "kind": "table",
+      "seats": 4
+    },
+    {
+      "id": "t6",
+      "name": "Mesa 6 (4)",
+      "kind": "table",
+      "seats": 4
+    },
+    {
+      "id": "t7",
+      "name": "Mesa 7 (6)",
+      "kind": "table",
+      "seats": 6,
+      "min_party": 4
+    },
+    {
+      "id": "t8",
+      "name": "Mesa 8 (8)",
+      "kind": "table",
+      "seats": 8,
+      "min_party": 6
+    }
+  ],
+  "services": [
+    {
+      "id": "mesa",
+      "name": "Mesa",
+      "translations": {
+        "ca": "Taula",
+        "fr": "Table",
+        "en": "Table"
+      },
+      "aliases": [
+        "mesa",
+        "reserva",
+        "reservar",
+        "comer",
+        "cenar",
+        "comida",
+        "cena",
+        "taula",
+        "dinar",
+        "sopar",
+        "table",
+        "dinner",
+        "lunch",
+        "diner",
+        "dejeuner",
+        "déjeuner"
+      ],
+      "duration_min": 105,
+      "price": 0,
+      "notes": "La mesa se guarda 1 h 45 min."
+    },
+    {
+      "id": "menu-mediodia",
+      "name": "Menú de mediodía",
+      "translations": {
+        "ca": "Menú de migdia",
+        "fr": "Menu du midi",
+        "en": "Lunch menu"
+      },
+      "aliases": [
+        "menu del dia",
+        "menú del día",
+        "menu de migdia"
+      ],
+      "duration_min": 90,
+      "price": 22,
+      "bookable": false,
+      "notes": "De martes a viernes al mediodía, bebida incluida."
+    }
+  ],
+  "booking_rules": {
+    "mode": "tables",
+    "party": {
+      "min": 1,
+      "max_online": 8
+    },
+    "slot_step_min": 15,
+    "min_notice_min": 60,
+    "max_days_ahead": 60,
+    "buffer_min": 0,
+    "cancel_min_notice_hours": 4,
+    "max_slots_offered": 3,
+    "max_active_bookings_per_phone": 2,
+    "require_customer_name": true,
+    "walk_ins": "Sin reserva se puede venir si hay mesa libre; viernes y sábado noche se llena.",
+    "extra_rules": [
+      "Alergias e intolerancias: apúntalas en notes y di que la cocina lo tendrá en cuenta; no prometas platos concretos.",
+      "Perros: solo en la terraza."
+    ],
+    "send_reminders": true
+  },
+  "human_handoff": {
+    "mode": "message_only",
+    "transfer_when": [
+      "Grupos de más de 8 personas",
+      "Eventos, cumpleaños con menú cerrado o pagas y señal",
+      "Quejas"
+    ],
+    "never_promise": [
+      "Una mesa concreta (terraza, ventana)",
+      "Platos fuera de carta",
+      "Descuentos"
+    ]
+  },
+  "faqs": [
+    {
+      "q": "¿Tenéis menú del día?",
+      "a": "Sí, de martes a viernes al mediodía, 22 euros con bebida.",
+      "confirmed": true
+    },
+    {
+      "q": "¿Tenéis opciones sin gluten o veganas?",
+      "a": "Sí, hay platos sin gluten y opciones vegetarianas; dilo al reservar y lo apuntamos.",
+      "confirmed": true
+    },
+    {
+      "q": "¿Se puede ir con perro?",
+      "a": "Sí, en la terraza.",
+      "confirmed": true
+    },
+    {
+      "q": "¿Hay aparcamiento?",
+      "a": "Hay un aparcamiento público a dos minutos a pie.",
+      "confirmed": true
+    }
+  ],
+  "scripts": {
+    "greeting": {
+      "es": "Hola, has llamado al Restaurant La Tramuntana.",
+      "ca": "Hola, has trucat al Restaurant La Tramuntana.",
+      "fr": "Bonjour, vous êtes bien au Restaurant La Tramuntana.",
+      "en": "Hello, you've reached Restaurant La Tramuntana."
+    },
+    "ai_disclosure": {
+      "es": "Soy un asistente de inteligencia artificial. Si prefieres hablar con una persona, dímelo.",
+      "ca": "Soc un assistent d'intel·ligència artificial. Si prefereixes parlar amb una persona, digues-m'ho.",
+      "en": "I'm an AI assistant. If you'd rather talk to a person, just say so.",
+      "fr": "Je suis un assistant d'intelligence artificielle. Si vous préférez parler à une personne, dites-le-moi."
+    },
+    "privacy_short": {
+      "es": "La llamada se graba para gestionar tu reserva. ¿En qué te ayudo?",
+      "ca": "La trucada es grava per gestionar la teva reserva. En què et puc ajudar?",
+      "fr": "L'appel est enregistré pour gérer votre réservation. Comment puis-je vous aider ?",
+      "en": "This call is recorded to manage your booking. How can I help?"
+    },
+    "closing": {
+      "es": "¡Gracias por llamar! Te esperamos.",
+      "ca": "Gràcies per trucar! Us esperem.",
+      "fr": "Merci de votre appel ! À bientôt.",
+      "en": "Thanks for calling! See you soon."
+    },
+    "confirmation_message": {
+      "es": "Hola {name}, mesa reservada en {business} para {party} personas: {date} a las {time}. Ref: {booking_id}. Si no podéis venir, llamad para anular.",
+      "ca": "Hola {name}, taula reservada a {business} per a {party} persones: {date} a les {time}. Ref: {booking_id}. Si no podeu venir, truqueu per anul·lar.",
+      "fr": "Bonjour {name}, table réservée chez {business} pour {party} personnes : {date} à {time}. Réf : {booking_id}.",
+      "en": "Hi {name}, table booked at {business} for {party}: {date} at {time}. Ref: {booking_id}."
+    },
+    "cancellation_message": {
+      "es": "Hola {name}, hemos anulado tu reserva en {business} del {date} a las {time}. Ref: {booking_id}.",
+      "ca": "Hola {name}, hem anul·lat la teva reserva a {business} del {date} a les {time}. Ref: {booking_id}.",
+      "fr": "Bonjour {name}, votre réservation chez {business} du {date} à {time} est annulée. Réf : {booking_id}.",
+      "en": "Hi {name}, your booking at {business} on {date} at {time} is cancelled. Ref: {booking_id}."
+    }
+  },
+  "privacy": {
+    "recording": true,
+    "retention_days": 30,
+    "privacy_url": "https://example.com/privacidad",
+    "controller": "Empresa ficticia de demostración"
+  },
+  "voice": {
+    "platform": "elevenlabs",
+    "clone_of_owner": false,
+    "owner_consent_signed": false,
+    "style_notes": "Voz estándar (stock) de ElevenLabs, natural, en castellano y catalán; nunca un clon. Cálida, breve, profesional.",
+    "tts_model": "eleven_v3_conversational"
+  },
+  "telephony": {
+    "forwarding": "busy_no_answer",
+    "no_answer_seconds": 20,
+    "provider": "twilio",
+    "confirmation_channel": "whatsapp"
+  },
+  "limits": {
+    "max_calls_per_caller_per_day": 5,
+    "max_tool_calls_per_call": 20,
+    "monthly_minutes_budget": 900,
+    "max_bookings_per_call": 2
+  }
+}

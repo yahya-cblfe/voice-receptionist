@@ -1,0 +1,286 @@
+{
+  "$schema": "../config/business.schema.json",
+  "id": "demo-hotel",
+  "status": {
+    "stage": "draft",
+    "to_confirm": [
+      "Negocio FICTICIO de demostración (nombre, dirección y teléfonos inventados). No ponerlo en marcha."
+    ]
+  },
+  "business": {
+    "name": "Hotel Cala Demo",
+    "type": "small_hotel",
+    "description": "Hotel ficticio de 14 habitaciones junto al mar, con desayuno; abierto de marzo a octubre y puentes.",
+    "address": {
+      "street": "Passeig de la Demo, 5",
+      "postal_code": "17130",
+      "city": "L'Escala",
+      "province": "Girona",
+      "country": "España"
+    },
+    "phone": "+34600000401",
+    "payment_methods": [
+      "tarjeta",
+      "transferencia"
+    ],
+    "timezone": "Europe/Madrid",
+    "currency": "EUR"
+  },
+  "owner": {
+    "name": "el equipo de recepción",
+    "notify_to": "+34600000402",
+    "notify_channel": "whatsapp",
+    "language": "es"
+  },
+  "languages": {
+    "default": "es",
+    "supported": [
+      "es",
+      "ca",
+      "fr",
+      "en"
+    ]
+  },
+  "hours": {
+    "regular": {
+      "mon": [
+        [
+          "08:00",
+          "22:00"
+        ]
+      ],
+      "tue": [
+        [
+          "08:00",
+          "22:00"
+        ]
+      ],
+      "wed": [
+        [
+          "08:00",
+          "22:00"
+        ]
+      ],
+      "thu": [
+        [
+          "08:00",
+          "22:00"
+        ]
+      ],
+      "fri": [
+        [
+          "08:00",
+          "22:00"
+        ]
+      ],
+      "sat": [
+        [
+          "08:00",
+          "22:00"
+        ]
+      ],
+      "sun": [
+        [
+          "08:00",
+          "22:00"
+        ]
+      ]
+    }
+  },
+  "staff": [
+    {
+      "id": "recepcion",
+      "name": "Recepción",
+      "kind": "room"
+    }
+  ],
+  "services": [
+    {
+      "id": "doble",
+      "name": "Habitación doble",
+      "translations": {
+        "ca": "Habitació doble",
+        "en": "Double room",
+        "fr": "Chambre double"
+      },
+      "aliases": [
+        "doble",
+        "habitacion",
+        "habitació",
+        "double",
+        "room",
+        "chambre"
+      ],
+      "duration_min": 60,
+      "price": 120,
+      "price_from": true,
+      "bookable": false,
+      "notes": "Por noche, desayuno incluido; temporada alta más."
+    },
+    {
+      "id": "familiar",
+      "name": "Habitación familiar",
+      "translations": {
+        "ca": "Habitació familiar",
+        "en": "Family room",
+        "fr": "Chambre familiale"
+      },
+      "aliases": [
+        "familiar",
+        "family",
+        "familiale"
+      ],
+      "duration_min": 60,
+      "price": 160,
+      "price_from": true,
+      "bookable": false,
+      "notes": "Hasta 4 personas, por noche."
+    }
+  ],
+  "booking_rules": {
+    "mode": "requests",
+    "slot_step_min": 30,
+    "min_notice_min": 0,
+    "max_days_ahead": 365,
+    "buffer_min": 0,
+    "cancel_min_notice_hours": 48,
+    "max_slots_offered": 3,
+    "require_customer_name": true,
+    "extra_rules": [
+      "Nunca confirmes disponibilidad ni reservas: recoge fechas de entrada y salida, número de personas, tipo de habitación y un teléfono o email, y deja la solicitud con take_message.",
+      "Para anular o cambiar una reserva existente, toma recado: lo gestiona recepción."
+    ]
+  },
+  "human_handoff": {
+    "mode": "transfer",
+    "transfer_number": "+34600000403",
+    "transfer_hours": {
+      "mon": [
+        [
+          "09:00",
+          "21:00"
+        ]
+      ],
+      "tue": [
+        [
+          "09:00",
+          "21:00"
+        ]
+      ],
+      "wed": [
+        [
+          "09:00",
+          "21:00"
+        ]
+      ],
+      "thu": [
+        [
+          "09:00",
+          "21:00"
+        ]
+      ],
+      "fri": [
+        [
+          "09:00",
+          "21:00"
+        ]
+      ],
+      "sat": [
+        [
+          "09:00",
+          "21:00"
+        ]
+      ],
+      "sun": [
+        [
+          "09:00",
+          "21:00"
+        ]
+      ]
+    },
+    "transfer_when": [
+      "Clientes alojados ahora en el hotel",
+      "Grupos y eventos",
+      "Quejas",
+      "La persona pide hablar con una persona"
+    ],
+    "never_promise": [
+      "Disponibilidad o precio final",
+      "Late check-out",
+      "Habitación con vistas concreta"
+    ]
+  },
+  "faqs": [
+    {
+      "q": "¿A qué hora es el check-in?",
+      "a": "El check-in es a partir de las 15:00 y el check-out hasta las 11:00.",
+      "confirmed": true
+    },
+    {
+      "q": "¿Hay parking?",
+      "a": "Sí, plazas limitadas, 15 euros por noche, bajo petición.",
+      "confirmed": true
+    },
+    {
+      "q": "¿Se admiten mascotas?",
+      "a": "Perros pequeños en dos habitaciones, bajo petición.",
+      "confirmed": true
+    }
+  ],
+  "scripts": {
+    "greeting": {
+      "es": "Hola, has llamado al Hotel Cala Demo.",
+      "ca": "Hola, has trucat a l'Hotel Cala Demo.",
+      "fr": "Bonjour, vous êtes bien à l'Hotel Cala Demo.",
+      "en": "Hello, you've reached Hotel Cala Demo."
+    },
+    "ai_disclosure": {
+      "es": "Soy un asistente de inteligencia artificial. Si prefieres hablar con una persona, dímelo.",
+      "ca": "Soc un assistent d'intel·ligència artificial. Si prefereixes parlar amb una persona, digues-m'ho.",
+      "en": "I'm an AI assistant. If you'd rather talk to a person, just say so.",
+      "fr": "Je suis un assistant d'intelligence artificielle. Si vous préférez parler à une personne, dites-le-moi."
+    },
+    "privacy_short": {
+      "es": "La llamada se graba para gestionar tu solicitud. ¿En qué te ayudo?",
+      "ca": "La trucada es grava per gestionar la teva sol·licitud. En què et puc ajudar?",
+      "fr": "L'appel est enregistré pour gérer votre demande. Comment puis-je vous aider ?",
+      "en": "This call is recorded to handle your request. How can I help?"
+    },
+    "closing": {
+      "es": "Gracias por llamar. ¡Hasta pronto!",
+      "ca": "Gràcies per trucar. Fins aviat!",
+      "fr": "Merci de votre appel. À bientôt !",
+      "en": "Thanks for calling. Goodbye!"
+    },
+    "confirmation_message": {
+      "es": "Hola {name}, hemos recibido tu solicitud en {business}. Ref: {booking_id}.",
+      "ca": "Hola {name}, hem rebut la teva sol·licitud a {business}. Ref: {booking_id}.",
+      "fr": "Bonjour {name}, nous avons bien reçu votre demande. Réf : {booking_id}.",
+      "en": "Hi {name}, we received your request at {business}. Ref: {booking_id}."
+    }
+  },
+  "privacy": {
+    "recording": true,
+    "retention_days": 30,
+    "privacy_url": "https://example.com/privacidad",
+    "controller": "Empresa ficticia de demostración"
+  },
+  "voice": {
+    "platform": "elevenlabs",
+    "clone_of_owner": false,
+    "owner_consent_signed": false,
+    "style_notes": "Voz estándar (stock) de ElevenLabs, natural, en castellano y catalán; nunca un clon. Cálida, breve, profesional.",
+    "tts_model": "eleven_v3_conversational"
+  },
+  "telephony": {
+    "forwarding": "busy_no_answer",
+    "no_answer_seconds": 20,
+    "provider": "twilio",
+    "confirmation_channel": "none"
+  },
+  "limits": {
+    "max_calls_per_caller_per_day": 5,
+    "max_tool_calls_per_call": 15,
+    "monthly_minutes_budget": 600
+  }
+}

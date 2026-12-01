@@ -1,0 +1,22 @@
+# secrets and private data: never commit
+.env
+.env.*
+!.env.example
+credentials.json
+token*.json
+auth.json
+service.json
+**/service.json
+secrets.toml
+**/secrets.toml
+*.pem
+id_rsa
+*.key.json
+facturas.db
+datos/
+
+# runtime data and generated exports
+data/
+out/
+node_modules/
+*.log

@@ -1,0 +1,25 @@
+# Caddy gives you HTTPS automatically (free Let's Encrypt certificate).
+# 1. Point a domain/subdomain (e.g. ia.tudominio.com) at your server's IP (an "A" record at your DNS provider).
+# 2. Replace the domain below, copy this file to /etc/caddy/Caddyfile, reload Caddy.
+ia.example.com {
+	# Only the paths the platforms and owners need; everything else gets 404.
+	@allowed path /health /b/* /admin
+	handle @allowed {
+		reverse_proxy 127.0.0.1:8787
+	}
+	handle {
+		respond 404
+	}
+	# Keep secrets in ?key= out of the access log
+	log {
+		output file /var/log/caddy/receptionist.log
+		format filter {
+			wrap json
+			fields {
+				request>uri query {
+					replace key REDACTED
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,861 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "business.schema.json",
+  "title": "AI receptionist: business config",
+  "description": "One file per business in businesses/. Copy businesses/_template.json, fill it in, then run `npm run check -- <id>`.",
+  "type": "object",
+  "required": [
+    "id",
+    "status",
+    "business",
+    "owner",
+    "languages",
+    "hours",
+    "staff",
+    "services",
+    "booking_rules",
+    "human_handoff",
+    "faqs",
+    "scripts",
+    "privacy",
+    "voice",
+    "telephony"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "Short slug, same as the file name. Used in webhook URLs: /b/<id>/..."
+    },
+    "status": {
+      "type": "object",
+      "description": "What is still a placeholder. The go-live check refuses to pass while to_confirm is not empty.",
+      "required": [
+        "stage",
+        "to_confirm"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "stage": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "pilot",
+            "live"
+          ]
+        },
+        "to_confirm": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "last_reviewed": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        }
+      }
+    },
+    "business": {
+      "type": "object",
+      "required": [
+        "name",
+        "type",
+        "address",
+        "phone",
+        "timezone",
+        "currency"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "description": "hair_salon, restaurant, clinic, ... Used in the prompt."
+        },
+        "description": {
+          "type": "string",
+          "description": "One or two sentences the AI may use to describe the place."
+        },
+        "address": {
+          "type": "object",
+          "required": [
+            "street",
+            "postal_code",
+            "city",
+            "province",
+            "country"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "street": {
+              "type": "string"
+            },
+            "postal_code": {
+              "type": "string"
+            },
+            "city": {
+              "type": "string"
+            },
+            "province": {
+              "type": "string"
+            },
+            "country": {
+              "type": "string"
+            },
+            "directions": {
+              "type": "string",
+              "description": "How to find it / parking. Optional."
+            }
+          }
+        },
+        "phone": {
+          "type": "string",
+          "pattern": "^\\+[1-9][0-9]{6,14}$",
+          "description": "Public number in E.164 (+34...). Callers dial this; it forwards to the AI."
+        },
+        "whatsapp": {
+          "type": "string",
+          "pattern": "^\\+[1-9][0-9]{6,14}$"
+        },
+        "website": {
+          "type": "string"
+        },
+        "instagram": {
+          "type": "string"
+        },
+        "maps_url": {
+          "type": "string"
+        },
+        "payment_methods": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "timezone": {
+          "type": "string",
+          "description": "IANA time zone, e.g. Europe/Madrid."
+        },
+        "currency": {
+          "type": "string",
+          "enum": [
+            "EUR",
+            "USD",
+            "GBP",
+            "CHF"
+          ]
+        }
+      }
+    },
+    "owner": {
+      "type": "object",
+      "required": [
+        "name",
+        "notify_to",
+        "notify_channel",
+        "language"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "notify_to": {
+          "type": "string",
+          "pattern": "^\\+[1-9][0-9]{6,14}$",
+          "description": "Where call summaries and messages go."
+        },
+        "notify_channel": {
+          "type": "string",
+          "enum": [
+            "whatsapp",
+            "sms",
+            "email"
+          ]
+        },
+        "notify_email": {
+          "type": "string"
+        },
+        "language": {
+          "$ref": "#/$defs/lang"
+        }
+      }
+    },
+    "languages": {
+      "type": "object",
+      "required": [
+        "default",
+        "supported"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "default": {
+          "$ref": "#/$defs/lang"
+        },
+        "supported": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/lang"
+          }
+        }
+      }
+    },
+    "hours": {
+      "type": "object",
+      "required": [
+        "regular"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "regular": {
+          "type": "object",
+          "description": "Opening intervals per weekday, local time. [] = closed. Split shifts: [[\"09:00\",\"14:00\"],[\"16:00\",\"20:00\"]].",
+          "required": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "mon": {
+              "$ref": "#/$defs/day"
+            },
+            "tue": {
+              "$ref": "#/$defs/day"
+            },
+            "wed": {
+              "$ref": "#/$defs/day"
+            },
+            "thu": {
+              "$ref": "#/$defs/day"
+            },
+            "fri": {
+              "$ref": "#/$defs/day"
+            },
+            "sat": {
+              "$ref": "#/$defs/day"
+            },
+            "sun": {
+              "$ref": "#/$defs/day"
+            }
+          }
+        },
+        "exceptions": {
+          "type": "array",
+          "description": "Holidays and special days. intervals: [] means closed that day.",
+          "items": {
+            "type": "object",
+            "required": [
+              "date",
+              "intervals"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "date": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              "intervals": {
+                "$ref": "#/$defs/day"
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "staff": {
+      "type": "array",
+      "minItems": 1,
+      "description": "People (or chairs/tables/rooms) that can take a booking at the same time. Capacity = how many are free.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "service_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Omit = can do every service."
+          },
+          "calendar_id": {
+            "type": "string",
+            "description": "Google Calendar ID for this person/resource (live mode)."
+          },
+          "bookable_by_name": {
+            "type": "boolean",
+            "description": "Can callers ask for this person specifically?"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "person",
+              "table",
+              "room",
+              "bay"
+            ],
+            "description": "Informational. Default person."
+          },
+          "seats": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Tables mode: people that fit at this table."
+          },
+          "min_party": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Tables mode: smallest party given this table."
+          }
+        }
+      }
+    },
+    "services": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "duration_min",
+          "price"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name in the default language."
+          },
+          "translations": {
+            "$ref": "#/$defs/i18n"
+          },
+          "aliases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Words callers use (any language). Helps matching."
+          },
+          "duration_min": {
+            "type": "integer",
+            "minimum": 5,
+            "maximum": 600
+          },
+          "price": {
+            "type": "number",
+            "minimum": 0
+          },
+          "price_from": {
+            "type": "boolean",
+            "description": "true = price is a starting price ('desde')."
+          },
+          "bookable": {
+            "type": "boolean",
+            "description": "false = info only, the AI will not book it."
+          },
+          "addon_only": {
+            "type": "boolean",
+            "description": "true = only booked together with another service."
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "combos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "service_ids",
+          "discount"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "translations": {
+            "$ref": "#/$defs/i18n"
+          },
+          "aliases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "service_ids": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "string"
+            }
+          },
+          "discount": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Money off the sum of the parts."
+          }
+        }
+      }
+    },
+    "booking_rules": {
+      "type": "object",
+      "required": [
+        "slot_step_min",
+        "min_notice_min",
+        "max_days_ahead",
+        "buffer_min",
+        "cancel_min_notice_hours",
+        "max_slots_offered"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "slot_step_min": {
+          "type": "integer",
+          "minimum": 5,
+          "maximum": 120,
+          "description": "Start times every N minutes."
+        },
+        "min_notice_min": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Earliest bookable start = now + this."
+        },
+        "max_days_ahead": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 365
+        },
+        "buffer_min": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Gap kept after each appointment."
+        },
+        "cancel_min_notice_hours": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Later than this the AI still cancels, but flags it to the owner."
+        },
+        "max_slots_offered": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "max_active_bookings_per_phone": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "require_customer_name": {
+          "type": "boolean"
+        },
+        "walk_ins": {
+          "type": "string",
+          "description": "Policy text, e.g. 'Se aceptan sin cita si hay hueco'."
+        },
+        "extra_rules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Plain-language rules added to the prompt."
+        },
+        "send_reminders": {
+          "type": "boolean",
+          "description": "true = customers get a WhatsApp/SMS reminder the day before (scripts/reminders.ts, needs scripts.reminder_message). Default false."
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "appointments",
+            "tables",
+            "requests"
+          ],
+          "description": "appointments (default): a service with a person/chair. tables: restaurants, party size + tables (staff[] = tables with seats). requests: nothing is booked on the call; the AI files a request for staff to confirm (hotels). See ARCHITECTURE.md."
+        },
+        "party": {
+          "type": "object",
+          "required": [
+            "max_online"
+          ],
+          "additionalProperties": false,
+          "description": "Tables mode only.",
+          "properties": {
+            "min": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "max_online": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "description": "Bigger groups are not booked by the AI: it takes a message for the manager."
+            }
+          }
+        }
+      }
+    },
+    "human_handoff": {
+      "type": "object",
+      "required": [
+        "mode",
+        "transfer_when"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "transfer",
+            "message_only"
+          ],
+          "description": "message_only = never live-transfer, always take a message (safest with busy/no-answer forwarding)."
+        },
+        "transfer_number": {
+          "type": "string",
+          "pattern": "^\\+[1-9][0-9]{6,14}$",
+          "description": "Must NOT forward back to the AI on no-answer, or calls loop."
+        },
+        "transfer_hours": {
+          "type": "object",
+          "description": "Same shape as hours.regular. Omit = opening hours."
+        },
+        "transfer_when": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "never_promise": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Things the AI must not commit to (discounts, medical advice...)."
+        }
+      }
+    },
+    "faqs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "q",
+          "a"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "q": {
+            "type": "string"
+          },
+          "a": {
+            "type": "string"
+          },
+          "confirmed": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "scripts": {
+      "type": "object",
+      "description": "Fixed sentences. Must have an entry for the default language; others are optional (the AI translates).",
+      "required": [
+        "greeting",
+        "ai_disclosure",
+        "privacy_short",
+        "closing",
+        "confirmation_message"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "greeting": {
+          "$ref": "#/$defs/i18n"
+        },
+        "ai_disclosure": {
+          "$ref": "#/$defs/i18n",
+          "description": "First thing callers hear. If the voice is a clone of the owner, say so here (used only once the clone is live)."
+        },
+        "privacy_short": {
+          "$ref": "#/$defs/i18n"
+        },
+        "closing": {
+          "$ref": "#/$defs/i18n"
+        },
+        "confirmation_message": {
+          "$ref": "#/$defs/i18n",
+          "description": "Placeholders: {name} {services} {date} {time} {price} {business} {address} {booking_id}"
+        },
+        "cancellation_message": {
+          "$ref": "#/$defs/i18n"
+        },
+        "reminder_message": {
+          "$ref": "#/$defs/i18n",
+          "description": "Day-before reminder (only sent when booking_rules.send_reminders is true). Placeholders: {name} {services} {date} {time} {business} {address} {booking_id}"
+        },
+        "ai_disclosure_generic": {
+          "$ref": "#/$defs/i18n",
+          "description": "Required when voice.clone_of_owner is true: AI disclosure WITHOUT mentioning the owner's voice, used until the clone is live (consent signed + voice_id set), e.g. in tests with a stock voice."
+        }
+      }
+    },
+    "privacy": {
+      "type": "object",
+      "required": [
+        "recording",
+        "retention_days",
+        "privacy_url",
+        "controller"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "recording": {
+          "type": "boolean"
+        },
+        "retention_days": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 365
+        },
+        "privacy_url": {
+          "type": "string"
+        },
+        "controller": {
+          "type": "string",
+          "description": "Legal name + NIF of the data controller (the business)."
+        }
+      }
+    },
+    "voice": {
+      "type": "object",
+      "required": [
+        "platform",
+        "clone_of_owner",
+        "owner_consent_signed"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "platform": {
+          "type": "string",
+          "enum": [
+            "vapi",
+            "retell",
+            "elevenlabs"
+          ]
+        },
+        "clone_of_owner": {
+          "type": "boolean"
+        },
+        "owner_consent_signed": {
+          "type": "boolean",
+          "description": "Must be true before a cloned voice goes live (see legal/)."
+        },
+        "voice_id": {
+          "type": "string"
+        },
+        "tts_model": {
+          "type": "string"
+        },
+        "llm_model": {
+          "type": "string"
+        },
+        "style_notes": {
+          "type": "string"
+        }
+      }
+    },
+    "telephony": {
+      "type": "object",
+      "required": [
+        "forwarding",
+        "provider"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "forwarding": {
+          "type": "string",
+          "enum": [
+            "busy_no_answer",
+            "always",
+            "no_answer",
+            "none"
+          ]
+        },
+        "no_answer_seconds": {
+          "type": "integer",
+          "minimum": 5,
+          "maximum": 60
+        },
+        "provider": {
+          "type": "string",
+          "enum": [
+            "twilio",
+            "telnyx",
+            "platform"
+          ]
+        },
+        "ai_number": {
+          "type": "string",
+          "description": "Number the business phone forwards to. Empty until bought."
+        },
+        "confirmation_channel": {
+          "type": "string",
+          "enum": [
+            "whatsapp",
+            "sms",
+            "none"
+          ]
+        },
+        "sms_sender_id": {
+          "type": "string",
+          "description": "Alphanumeric SMS sender (max 11 chars), if the provider allows it."
+        }
+      }
+    },
+    "limits": {
+      "type": "object",
+      "description": "Abuse and cost limits. Omit any field to use the default (see src/guard.ts).",
+      "additionalProperties": false,
+      "properties": {
+        "max_call_seconds": {
+          "type": "integer",
+          "minimum": 60,
+          "maximum": 1800,
+          "description": "Platform hangs up after this. Default 300."
+        },
+        "silence_timeout_seconds": {
+          "type": "integer",
+          "minimum": 5,
+          "maximum": 120,
+          "description": "Platform hangs up after this much silence. Default 20."
+        },
+        "max_concurrent_calls": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20,
+          "description": "Default 2."
+        },
+        "max_calls_per_caller_per_day": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Default 5."
+        },
+        "max_tool_calls_per_call": {
+          "type": "integer",
+          "minimum": 3,
+          "description": "Default 20."
+        },
+        "monthly_minutes_budget": {
+          "type": "integer",
+          "minimum": 10,
+          "description": "Owner gets a WhatsApp alert at 80 % and 100 %. Default 1500."
+        },
+        "blocklist": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^\\+[1-9][0-9]{6,14}$"
+          }
+        },
+        "max_bookings_per_call": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Bookings one call can make. Default 3."
+        },
+        "max_messages_per_call": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "WhatsApp/SMS confirmations one call can trigger. Default 3."
+        },
+        "allowed_country_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[1-9][0-9]{0,3}$"
+          },
+          "description": "Confirmations only go to numbers in these country codes (no +). Default: Spain, France, Andorra, Portugal, UK, Germany, Italy, Switzerland, Netherlands, Belgium, Austria, Ireland."
+        }
+      }
+    }
+  },
+  "$defs": {
+    "lang": {
+      "type": "string",
+      "enum": [
+        "es",
+        "ca",
+        "fr",
+        "en",
+        "de",
+        "it",
+        "pt",
+        "nl",
+        "eu",
+        "gl",
+        "ar"
+      ]
+    },
+    "hhmm": {
+      "type": "string",
+      "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+    },
+    "day": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "items": {
+          "$ref": "#/$defs/hhmm"
+        }
+      }
+    },
+    "i18n": {
+      "type": "object",
+      "description": "Text per language code: { \"es\": \"...\", \"ca\": \"...\" }",
+      "additionalProperties": {
+        "type": "string"
+      }
+    }
+  }
+}
